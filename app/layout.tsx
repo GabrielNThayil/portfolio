@@ -14,10 +14,21 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap"
 });
 
+const siteDescription =
+  "Portfolio of Gabriel Thayil — computer science student building AI-powered applications, scalable software systems, and full-stack tools. Seeking software engineering opportunities.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gabriel.work.lacouronneindia.com"),
   title: "Gabriel Thayil — CS Student | Full-Stack & AI Systems",
-  description:
-    "Portfolio of Gabriel Thayil — computer science student building AI-powered applications, scalable software systems, and full-stack tools. Seeking software engineering opportunities."
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Gabriel Thayil",
+    title: "Gabriel Thayil — CS Student | Full-Stack & AI Systems",
+    description: siteDescription,
+    url: "/"
+  },
+  twitter: { card: "summary_large_image" }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -8,9 +8,12 @@ import { formatDate, readingMinutes, type Post } from "@/lib/blog-types";
 
 export const dynamic = "force-dynamic";
 
+const blogDescription = "Engineering notes from Gabriel Thayil on AI systems, full-stack development, hackathons, and building real products.";
+
 export const metadata: Metadata = {
   title: "Blog — Gabriel Thayil",
-  description: "Engineering notes from Gabriel Thayil on AI systems, full-stack development, hackathons, and building real products."
+  description: blogDescription,
+  openGraph: { type: "website", siteName: "Gabriel Thayil", title: "Field Notes — Gabriel Thayil", description: blogDescription, url: "/blog" }
 };
 
 function PostCard({ post, index, featured }: { post: Post; index: number; featured?: boolean }) {

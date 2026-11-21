@@ -27,7 +27,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${post.title} — Gabriel Thayil`,
     description: post.excerpt || undefined,
-    robots: post.published ? undefined : { index: false }
+    robots: post.published ? undefined : { index: false },
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      type: "article",
+      siteName: "Gabriel Thayil",
+      title: post.title,
+      description: post.excerpt || undefined,
+      url: `/blog/${post.slug}`,
+      publishedTime: post.date,
+      authors: ["Gabriel Thayil"],
+      tags: post.tags
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt || undefined }
   };
 }
 
